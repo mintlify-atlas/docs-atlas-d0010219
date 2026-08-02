@@ -77,7 +77,7 @@ The React 18 automatic JSX transform runtime (`react/jsx-runtime`). Vite externa
 
 ## `components/ArcadeButton.js`
 
-An independently loadable ES module for the neon navigation button component. Because `ArcadeButton` is referenced by `<link rel="modulepreload">` in every HTML shell, the browser can fetch and parse it in parallel with `main.js`. The file bundles the full React + ReactDOM production runtime (sourced from `useScreenInit.js`) and Framer Motion, making it self-contained for preload purposes. See [Components](/architecture/components) for the full prop API.
+An independently loadable ES module for the neon navigation button component. Because `ArcadeButton` is referenced by `<link rel="modulepreload">` in every HTML shell, the browser can fetch and parse it in parallel with `main.js`. The file imports React core from `useScreenInit.js` and bundles React DOM and Framer Motion directly, making it self-contained for preload purposes. See [Components](/architecture/components) for the full prop API.
 
 ## `components/ScanlineOverlay.js`
 

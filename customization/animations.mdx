@@ -26,9 +26,11 @@ The flicker animation mimics the imperceptible brightness variation of a CRT pho
 
 ```css
 @keyframes flicker {
-  0%, 100% { opacity: 0.95; }
-  50%       { opacity: 0.85; }
-  75%       { opacity: 1;    }
+  0%   { opacity: 0.95; }
+  5%   { opacity: 0.85; }
+  10%  { opacity: 0.95; }
+  15%  { opacity: 1;    }
+  100% { opacity: 1;    }
 }
 ```
 
@@ -69,8 +71,8 @@ The marquee animation scrolls a continuous row of tech-stack badges from right t
 
 ```css
 @keyframes marquee {
-  from { transform: translateX(100%);  }
-  to   { transform: translateX(-100%); }
+  from { transform: translate(100%);  }
+  to   { transform: translate(-100%); }
 }
 ```
 
@@ -88,9 +90,10 @@ This animation cycles a heading's color and glow shadow through the three neon a
 
 ```css
 @keyframes color-cycle {
-  0%, 100% { color: #9eff00; text-shadow: 0 0 10px rgba(158,255,0,0.7); }
-  33%       { color: #ff2bd6; text-shadow: 0 0 10px rgba(255,43,214,0.7); }
-  66%       { color: #00f0ff; text-shadow: 0 0 10px rgba(0,240,255,0.7); }
+  0%   { color: var(--neon-lime); text-shadow: 0 0 10px var(--neon-lime); }
+  33%  { color: var(--magenta);   text-shadow: 0 0 10px var(--magenta);   }
+  66%  { color: var(--cyan);      text-shadow: 0 0 10px var(--cyan);      }
+  100% { color: var(--neon-lime); text-shadow: 0 0 10px var(--neon-lime); }
 }
 ```
 
@@ -186,8 +189,10 @@ The ambient CRT effect seen across every page is rendered by a `ScanlineOverlay`
 .scanlines {
   background: linear-gradient(
     to bottom,
+    transparent,
     transparent 50%,
-    rgba(0, 0, 0, 0.3) 50%
+    rgba(0, 0, 0, 0.3) 50%,
+    rgba(0, 0, 0, 0.3)
   );
   background-size: 100% 4px;
 }

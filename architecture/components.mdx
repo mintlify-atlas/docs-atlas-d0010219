@@ -52,9 +52,13 @@ The bottom navigation bar renders seven instances of this component:
 
 ### Usage example
 
-```jsx
-import { ArcadeButton } from "./components/ArcadeButton";
+<Note>
+  `components/ArcadeButton.js` is a pre-compiled ES module. The friendly
+  component name is not preserved in the compiled export. The examples below
+  reflect the source-level prop API as used inside `AppShell`.
+</Note>
 
+```jsx
 // Cyan navigation link to the home route
 <ArcadeButton to="/" label="HOME" color="cyan" />
 
@@ -102,9 +106,14 @@ The component is made up of three stacked layers:
 
 ### Usage example
 
-```jsx
-import { ScanlineOverlay } from "./components/ScanlineOverlay";
+<Note>
+  `components/ScanlineOverlay.js` is a pre-compiled ES module that exports the
+  component as the minified name `S`. It is consumed internally by
+  `assets/main.js` (the compiled `AppShell`). The example below reflects the
+  source-level API.
+</Note>
 
+```jsx
 // Render once at the top of your layout
 function AppShell() {
   return (
@@ -152,14 +161,18 @@ function AppShell() {
 
 ### Usage example
 
-```jsx
-import { StatBar } from "./components/StatBar";
+<Note>
+  `StatBar` is compiled into `assets/main.js` and is not available as a
+  standalone module. The examples below reflect the component's source-level
+  prop API as used inside the About page.
+</Note>
 
+```jsx
 // Default lime color, 10-segment bar
-<StatBar label="CURIOSITY"          value={10} color="bg-arcade-cyan"    />
+<StatBar label="CURIOSITY"           value={10} color="bg-arcade-cyan"    />
 <StatBar label="PATIENCE FOR BAD UX" value={1}  color="bg-arcade-magenta" />
-<StatBar label="YEARS DEBUGGING"    value={6}  color="bg-arcade-lime"    />
-<StatBar label="CAFFEINE LEVEL"     value={8}  color="bg-orange-500"     />
+<StatBar label="YEARS DEBUGGING"     value={6}  color="bg-arcade-lime"    />
+<StatBar label="CAFFEINE LEVEL"      value={8}  color="bg-orange-500"     />
 ```
 
 <CodeGroup>

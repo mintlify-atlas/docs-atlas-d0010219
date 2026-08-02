@@ -1,7 +1,7 @@
 ---
-title: "Add and Manage Projects on the Cartridge Wall"
+title: "Add and Manage Projects to the dev-mode Cartridge Wall"
 sidebarTitle: "Adding Projects"
-description: "Add new projects to the dev-mode cartridge wall by extending the projects data array with title, genre, description, demo URL, source URL, and neon color."
+description: "Add new projects to the dev-mode cartridge wall by editing the projects array with id, title, genre, desc, demo, source, mocked, and color fields."
 ---
 
 The Projects page renders your work as a wall of retro game cartridges. Each cartridge is driven by a single object in the `projects` data array — add an object, get a cartridge; remove one, it disappears. There is no separate config file or CMS to sync. This page explains every field on the project object, how to add a new genre filter, and how to choose the right neon color for each entry.
@@ -35,7 +35,7 @@ Every project in the array follows the same shape. Below is the full field refer
 </ParamField>
 
 <ParamField path="mocked" type="boolean" required>
-  Set to `true` when the demo uses placeholder or sample data rather than real content. A warning triangle badge is rendered on the cartridge when this is `true`, signalling to visitors that the demo is illustrative only.
+  Set to `true` when the demo uses placeholder or sample data rather than real content. When `true`, the cartridge displays a `⚠ DEMO USES SAMPLE DATA` badge, signalling to visitors that the demo is illustrative only.
 </ParamField>
 
 <ParamField path="color" type='"cyan" | "lime" | "magenta"' required>

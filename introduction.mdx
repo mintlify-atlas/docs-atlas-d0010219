@@ -1,0 +1,56 @@
+---
+title: "dev-mode: Arcade Portfolio Built with React and Vite"
+sidebarTitle: "Introduction"
+description: "dev-mode is a retro arcade-styled developer portfolio using React, Vite, Framer Motion, and Tailwind CSS — featuring CRT effects, neon glows, and pixel fonts."
+---
+
+**dev-mode** is a personal developer portfolio that trades the typical minimalist white-card aesthetic for the visual language of a 1990s arcade cabinet. The site runs as a React single-page application, uses hash-based routing for static hosting compatibility, and wraps every page transition in a Framer Motion blur-and-scale animation that mimics a CRT screen switching inputs.
+
+The portfolio ships seven themed pages — a high-score leaderboard for the home screen, a character-select screen for the bio, a cartridge wall for projects, and a fighting-game command list for skills — all rendered over a persistent scanline overlay and bottom arcade navigation bar. Every element, from the neon glow utilities to the pixel-font headings, is implemented with a custom Tailwind CSS palette and two Google Fonts: VT323 for the retro pixel look and JetBrains Mono for crisp monospace body text.
+
+## What's in this documentation
+
+<CardGroup cols={2}>
+  <Card title="Installation" icon="rocket" href="/getting-started/installation">
+    Prerequisites, cloning the repo, and installing dependencies.
+  </Card>
+  <Card title="Running Locally" icon="play" href="/getting-started/running-locally">
+    Start the Vite dev server, understand hash routing, and build for production.
+  </Card>
+  <Card title="Project Structure" icon="folder-tree" href="/architecture/project-structure">
+    How pages, components, assets, and the static build output are organised.
+  </Card>
+  <Card title="Routing" icon="route" href="/architecture/routing">
+    React Router HashRouter setup, route table, and animated page transitions.
+  </Card>
+  <Card title="Components" icon="puzzle-piece" href="/architecture/components">
+    ArcadeButton, ScanlineOverlay, and StatBar — props, usage, and examples.
+  </Card>
+  <Card title="Color Palette" icon="palette" href="/customization/color-palette">
+    Six arcade neon tokens as CSS custom properties and Tailwind utility classes.
+  </Card>
+  <Card title="Animations" icon="wand-magic-sparkles" href="/customization/animations">
+    CSS keyframe animations and Framer Motion page transitions, explained.
+  </Card>
+  <Card title="Adding Projects" icon="plus" href="/customization/adding-projects">
+    Extend the cartridge wall with your own projects, genres, and neon colors.
+  </Card>
+</CardGroup>
+
+## Tech stack
+
+| Technology | Role |
+|---|---|
+| React + ReactDOM | UI rendering and component model |
+| Vite | Build tooling and dev server |
+| React Router (HashRouter) | Client-side navigation |
+| Framer Motion | Page transitions and animated components |
+| Tailwind CSS | Utility-first styling with custom arcade tokens |
+| VT323 | Pixel-style heading font |
+| JetBrains Mono | Monospace body and code font |
+| lucide-react | Icon library |
+| DiceBear | Pixel-art avatar generation |
+
+## Quick navigation
+
+The bottom navigation bar is always visible and uses the `ArcadeButton` component with three neon colors — **cyan** for primary destinations (Home, Skills, Contact), **lime** for content pages (About, Writing), and **magenta** for portfolio sections (Projects, Cases). Page transitions use a `blur(10px)` fade with a subtle scale so switching between sections feels like a screen change rather than a page load.

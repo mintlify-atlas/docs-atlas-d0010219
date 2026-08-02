@@ -1,0 +1,92 @@
+---
+title: "Case Studies Page: Engineering Boss Battles"
+sidebarTitle: "Case Studies"
+description: "Real engineering challenges framed as arcade boss battles — each case study walks through the problem, attack patterns, strategy, and XP-rewarded victory."
+---
+
+The Case Studies page re-frames real engineering challenges as arcade boss battles. Each case study is a "stage" with a named boss, a threat level, and a multi-phase breakdown of the problem, the complications discovered along the way, the strategy used to defeat it, and the XP (skills) earned from the victory. Visitors switch between stages using selector buttons at the top of the screen.
+
+## Route
+
+| Property | Value |
+|----------|-------|
+| Hash route | `/#/cases` |
+| Page heading | `BOSS BATTLES` |
+| Subtitle | `TALES OF SURVIVAL` |
+
+## Stage Selector
+
+Two buttons at the top of the page — **STAGE 1** and **STAGE 2** — act as tabs. Clicking a button replaces the displayed case study with the corresponding stage content. Only one stage is visible at a time.
+
+## Case Studies
+
+### Stage 1 — LEGACY_MONOLITH.EXE
+
+| Property | Value |
+|----------|-------|
+| Boss Name | LEGACY_MONOLITH.EXE |
+| Level | 99 |
+| Sprite | 👾 |
+
+**Phase 1 — First Contact**
+A 10-year-old PHP codebase handling everything from billing to birthday emails. Load times were measured in minutes.
+
+**Phase 2 — Attack Patterns**
+No documentation, zero test coverage, and a spaghetti database schema that had grown organically over a decade without any governance.
+
+**Phase 3 — Strategy**
+Applied the strangler fig pattern — gradually extracted microservices using Node.js and GraphQL while keeping the legacy system alive and in production throughout the migration.
+
+**Victory Conditions**
+- 90% reduction in load times
+- 100% test coverage on all newly extracted services
+- Developers stopped crying
+
+**XP Gained**
+
+| Skill Unlocked |
+|----------------|
+| Microservices |
+| GraphQL |
+| Legacy Migration |
+| Patience |
+
+---
+
+### Stage 2 — STATE_MANAGEMENT_HYDRA
+
+| Property | Value |
+|----------|-------|
+| Boss Name | STATE_MANAGEMENT_HYDRA |
+| Level | 45 |
+| Sprite | 🐉 |
+
+**Phase 1 — First Contact**
+Prop drilling so deep we found oil. A single React application running five different state management libraries simultaneously.
+
+**Phase 2 — Attack Patterns**
+Race conditions, stale closures, and components re-rendering 50 times per keystroke. Every bug fix spawned two more heads.
+
+**Phase 3 — Strategy**
+Standardised on **Zustand** for global state and **React Query** for server state. Deleted 10,000 lines of Redux boilerplate.
+
+**Victory Conditions**
+- App feels noticeably snappy to end users
+- Bundle size reduced by 30%
+- New features now take days instead of weeks to ship
+
+**XP Gained**
+
+| Skill Unlocked |
+|----------------|
+| React Query |
+| Zustand |
+| Performance Tuning |
+
+<Note>
+  The level numbers are meaningful within the boss-battle metaphor: Level 99 represents a maximally entrenched legacy problem, while Level 45 reflects a serious but more tractable architectural challenge.
+</Note>
+
+<Tip>
+  Each phase label maps directly to a classic boss-fight structure: Phase 1 is the initial encounter (problem discovery), Phase 2 is the escalation (complications), and Phase 3 is the execution of the winning strategy.
+</Tip>

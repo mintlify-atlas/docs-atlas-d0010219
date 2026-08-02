@@ -1,0 +1,81 @@
+{
+  "projectType": "frontend",
+  "projectName": "dev-mode",
+  "projectDescription": "An arcade/retro-themed personal developer portfolio built with React, Vite, Framer Motion, and Tailwind CSS, featuring CRT scanline effects and pixel-art aesthetics.",
+  "theme": "willow",
+  "primaryColor": "#00f0ff",
+  "lightColor": "#9eff00",
+  "darkColor": "#0a0610",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Overview",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": ["introduction", "getting-started/installation", "getting-started/running-locally"]
+          },
+          {
+            "group": "Architecture",
+            "pages": ["architecture/project-structure", "architecture/routing", "architecture/components"]
+          }
+        ]
+      },
+      {
+        "tab": "Pages",
+        "groups": [
+          {
+            "group": "Site Pages",
+            "pages": [
+              "pages/home",
+              "pages/about",
+              "pages/projects",
+              "pages/skills",
+              "pages/writing",
+              "pages/case-studies",
+              "pages/contact"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Customization",
+        "groups": [
+          {
+            "group": "Theming",
+            "pages": ["customization/color-palette", "customization/typography", "customization/animations"]
+          },
+          {
+            "group": "Content",
+            "pages": ["customization/updating-content", "customization/adding-projects"]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Arcade/retro CRT aesthetic with scanline overlay and flicker animations",
+    "7-page SPA with hash-based routing via React Router",
+    "Pixel-art font (VT323) and monospace (JetBrains Mono) typography",
+    "Framer Motion page transitions and animated skill bars",
+    "Neon glow effects (cyan, magenta, lime) using Tailwind custom utilities",
+    "Interactive 3D cartridge wall for projects with hover flip effects",
+    "Keyboard-navigable contact form styled as arcade initials entry",
+    "Static pre-rendered HTML pages for each route (Vite build output)"
+  ],
+  "publicApiSurface": [
+    "ArcadeButton component (to, label, color props)",
+    "ScanlineOverlay component",
+    "StatBar component (label, value, max, color props)",
+    "Route: / — Home (high score leaderboard)",
+    "Route: /about — Character select / bio",
+    "Route: /projects — Cartridge wall with genre filter",
+    "Route: /skills — Command list with animated skill bars",
+    "Route: /writing — Manual rack with article cards",
+    "Route: /cases — Boss battles case studies",
+    "Route: /contact — Arcade initials contact form",
+    "CSS custom properties: --bg-dark, --purple-base, --neon-lime, --magenta, --cyan, --off-white",
+    "Tailwind config: arcade-bg, arcade-cyan, arcade-lime, arcade-magenta, arcade-purple, arcade-white color tokens",
+    "Custom animations: animate-flicker, animate-scanline, animate-marquee, animate-color-cycle, animate-blink"
+  ]
+}

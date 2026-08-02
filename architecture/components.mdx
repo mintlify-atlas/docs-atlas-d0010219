@@ -1,0 +1,190 @@
+---
+title: "React Components: ArcadeButton, ScanlineOverlay, StatBar"
+sidebarTitle: "Components"
+description: "Reference for dev-mode's reusable React components: ArcadeButton for navigation, ScanlineOverlay for the CRT effect, and StatBar for skill progress bars."
+---
+
+dev-mode is built from a small set of purpose-built React components that carry the retro arcade aesthetic throughout the portfolio. `ArcadeButton` drives all navigation with neon glow styling, `ScanlineOverlay` layers the CRT scanline and vignette effect on top of every page, and `StatBar` renders the pixel-art progress bars used to visualise developer skills. Each component is self-contained, uses only Tailwind CSS and Framer Motion, and accepts no external state.
+
+---
+
+## ArcadeButton
+
+`ArcadeButton` is the primary navigation element used in the `AppShell` bottom bar. It renders a React Router `NavLink` styled as a pixel-font arcade button with a neon border glow. When the linked route is active, the button fills with its neon color and shows a blinking `▶` cursor to the left of the label. On hover, the button shifts down by 2 pixels; on press it shifts down 6 pixels and scales to 95% — simulating a physical button press.
+
+The bottom navigation bar renders seven instances of this component:
+
+```jsx
+<ArcadeButton to="/"         label="HOME"     color="cyan"    />
+<ArcadeButton to="/about"    label="ABOUT"    color="lime"    />
+<ArcadeButton to="/projects" label="PROJECTS" color="magenta" />
+<ArcadeButton to="/skills"   label="SKILLS"   color="cyan"    />
+<ArcadeButton to="/writing"  label="WRITING"  color="lime"    />
+<ArcadeButton to="/cases"    label="CASES"    color="magenta" />
+<ArcadeButton to="/contact"  label="CONTACT"  color="cyan"    />
+```
+
+### Props
+
+<ParamField path="to" type="string" required>
+  The React Router destination path, e.g. `/about` or `/projects`. Passed
+  directly to the underlying `NavLink` component.
+</ParamField>
+
+<ParamField path="label" type="string" required>
+  The button text. Rendered in uppercase using the `font-pixel` class and
+  `tracking-widest` letter-spacing.
+</ParamField>
+
+<ParamField path="color" type='"cyan" | "lime" | "magenta"' required>
+  The neon accent color applied to the button border, text, and glow shadow.
+  Maps to the `arcade-cyan`, `arcade-lime`, and `arcade-magenta` Tailwind color
+  tokens respectively.
+</ParamField>
+
+### Color reference
+
+| Value | Inactive border/text | Active background | Glow shadow |
+|---|---|---|---|
+| `"cyan"` | `#00f0ff` | `#00f0ff` | `0 0 20px rgba(0,240,255,0.8)` |
+| `"lime"` | `#9eff00` | `#9eff00` | `0 0 20px rgba(158,255,0,0.8)` |
+| `"magenta"` | `#ff2bd6` | `#ff2bd6` | `0 0 20px rgba(255,43,214,0.8)` |
+
+### Usage example
+
+```jsx
+import { ArcadeButton } from "./components/ArcadeButton";
+
+// Cyan navigation link to the home route
+<ArcadeButton to="/" label="HOME" color="cyan" />
+
+// Magenta navigation link to the projects route
+<ArcadeButton to="/projects" label="PROJECTS" color="magenta" />
+```
+
+<Note>
+  The active state is determined automatically by comparing `to` against the
+  current React Router pathname via `useLocation`. You do not need to pass an
+  `isActive` prop.
+</Note>
+
+---
+
+## ScanlineOverlay
+
+`ScanlineOverlay` is a purely visual full-screen overlay that replicates the look of a CRT monitor. It is rendered once inside `AppShell` and sits at `z-50` above all page content. Because it uses `pointer-events-none`, it never intercepts clicks or other user interactions.
+
+The component is made up of three stacked layers:
+
+<Steps>
+  <Step title="Static scanlines">
+    An `absolute inset-0` div with a repeating CSS gradient that draws
+    horizontal scan bands across the entire viewport. Rendered at `opacity-30`
+    with `mix-blend-overlay` so the page content shows through.
+  </Step>
+  <Step title="Animated scanline band">
+    A second `absolute inset-0` div with height `10%` and a soft vertical
+    gradient (`from-transparent via-white/5 to-transparent`). This band
+    continuously sweeps from top (`translateY -100%`) to bottom
+    (`translateY 100%`) over 8 seconds using the `animate-scanline` Tailwind
+    keyframe, simulating the beam refresh of a real CRT.
+  </Step>
+  <Step title="CRT vignette">
+    A third `absolute inset-0` div using `crt-vignette` — a custom Tailwind
+    utility that applies an `inset box-shadow` to darken the screen edges and
+    create the characteristic curved-monitor look.
+  </Step>
+</Steps>
+
+### Props
+
+`ScanlineOverlay` accepts no props. It is a zero-configuration presentational component.
+
+### Usage example
+
+```jsx
+import { ScanlineOverlay } from "./components/ScanlineOverlay";
+
+// Render once at the top of your layout
+function AppShell() {
+  return (
+    <div className="min-h-screen flex flex-col animate-flicker relative">
+      <ScanlineOverlay />
+      <main>{/* page content */}</main>
+    </div>
+  );
+}
+```
+
+<Tip>
+  Always render `ScanlineOverlay` as a direct child of your layout root — not
+  inside a scrollable container — so it covers the full viewport regardless of
+  page scroll position.
+</Tip>
+
+---
+
+## StatBar
+
+`StatBar` renders a pixel-art progress bar used to display developer skill levels on the About / Character Select page. It draws a row of equal-width segments inside a bordered track; filled segments use the `color` prop as a Tailwind background class and emit a subtle `box-shadow` glow, while unfilled segments are transparent. A text label and the current value (or `"MAX"` when `value === max`) sit above the bar.
+
+### Props
+
+<ParamField path="label" type="string" required>
+  The stat name displayed above the progress bar in the `font-pixel` typeface,
+  e.g. `"CURIOSITY"` or `"CAFFEINE LEVEL"`.
+</ParamField>
+
+<ParamField path="value" type="number" required>
+  The current level. Must be between `0` and `max` (inclusive). When `value`
+  equals `max`, the value display shows `"MAX"` instead of the number.
+</ParamField>
+
+<ParamField path="max" type="number" default="10">
+  The total number of segments in the bar. Defaults to `10`.
+</ParamField>
+
+<ParamField path="color" type="string" default='"bg-arcade-lime"'>
+  A Tailwind background utility class applied to filled segments, e.g.
+  `"bg-arcade-cyan"` or `"bg-arcade-magenta"`. The value label colour is
+  derived from this prop by replacing the `bg-` prefix with `text-`.
+</ParamField>
+
+### Usage example
+
+```jsx
+import { StatBar } from "./components/StatBar";
+
+// Default lime color, 10-segment bar
+<StatBar label="CURIOSITY"          value={10} color="bg-arcade-cyan"    />
+<StatBar label="PATIENCE FOR BAD UX" value={1}  color="bg-arcade-magenta" />
+<StatBar label="YEARS DEBUGGING"    value={6}  color="bg-arcade-lime"    />
+<StatBar label="CAFFEINE LEVEL"     value={8}  color="bg-orange-500"     />
+```
+
+<CodeGroup>
+```jsx Full stat block example
+function CharacterStats() {
+  return (
+    <div className="space-y-2">
+      <StatBar label="CURIOSITY"           value={10} color="bg-arcade-cyan"    />
+      <StatBar label="PATIENCE FOR BAD UX" value={1}  color="bg-arcade-magenta" />
+      <StatBar label="YEARS DEBUGGING"     value={6}  color="bg-arcade-lime"    />
+      <StatBar label="CAFFEINE LEVEL"      value={8}  color="bg-orange-500"     />
+    </div>
+  );
+}
+```
+
+```jsx Custom max value
+// A 5-star rating using a max of 5
+<StatBar label="CSS MASTERY" value={4} max={5} color="bg-arcade-lime" />
+```
+</CodeGroup>
+
+<Note>
+  `StatBar` is currently used exclusively on the About page inside the
+  Character Select panel. It does not carry its own animation — the parent page
+  component controls entry animations via Framer Motion on the containing
+  `motion.div`.
+</Note>
